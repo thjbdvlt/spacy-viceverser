@@ -42,7 +42,7 @@ class Lemmatizer:
             packaged_data_path("fr_ud.aff"),
         )
         self.nlp = nlp
-        self.pos_priorities = pos_rules.default_list(nlp)
+        self.pos_priorities = pos_rules.default_list()
         self.strings = nlp.vocab.strings
         self.pfx = "adp"
         for i in self.pos_priorities.keys():
@@ -131,7 +131,6 @@ class Lemmatizer:
         d = {}
 
         for lex_entry in analysis:
-            # TODO: if "pa:" in analysis, special stuff. because things like "prévoir", that is a real verb but could also be a compound (pré-voir) are NOT ANALYZED as compound, there is no "pa:", thus there is no risk to generate errors.
             if b"pa:" in lex_entry:
                 stem = analyze_word_with_prefix(lex_entry)
                 if stem:

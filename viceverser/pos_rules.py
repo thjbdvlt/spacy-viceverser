@@ -1,5 +1,4 @@
 import spacy.parts_of_speech
-from spacy import Language
 
 POS_DEFAULT_PRIORITY = [
     "pron",
@@ -21,7 +20,7 @@ POS_SIMILARITIES = {
 }
 
 
-def default_list(nlp: Language) -> dict:
+def default_list() -> dict:
     """Récupère la liste des upos possibles."""
 
     postags = [

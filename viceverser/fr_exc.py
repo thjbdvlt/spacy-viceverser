@@ -139,7 +139,6 @@ verbes_speciaux = {
     "traiter": [
         "traite",
         "traites",
-        "traite",
         "traitons",
         "traitez",
         "traitent",
@@ -155,7 +154,6 @@ verbes_speciaux = {
         "traitâmes",
         "traitâtes",
         "traitèrent",
-        "traitais",
         "traitais",
         "traitait",
         "traitions",
