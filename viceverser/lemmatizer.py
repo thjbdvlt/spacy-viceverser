@@ -1,5 +1,4 @@
 from importlib.resources import files as resource_files
-from typing import Callable, Optional, Union
 
 import hunspell
 import informifier
@@ -35,34 +34,22 @@ def analyze_word_with_prefix(analysis: bytes):
 
 
 class Lemmatizer:
-    def __init__(
-        self,
-        nlp,
-        dic: Optional[Union[str, Callable]] = None,
-        aff: Optional[Union[str, Callable]] = None,
-        exc=fr_exc.exc,
-        pfx: str = "adp",
-    ):
-        if dic is None:
-            dic = packaged_data_path("fr_ud.dic")
-        if aff is None:
-            aff = packaged_data_path("fr_ud.aff")
-        if callable(dic):
-            dic = dic()
-        if callable(aff):
-            aff = aff()
+    def __init__(self, nlp):
         self.upos_lower = {i: POS_NAMES[i].lower() for i in POS_NAMES}
         self.lookups = spacy.lookups.Lookups()
-        self.hobj = hunspell.HunSpell(dic, aff)
+        self.hobj = hunspell.HunSpell(
+            packaged_data_path("fr_ud.dic"),
+            packaged_data_path("fr_ud.aff"),
+        )
         self.nlp = nlp
         self.pos_priorities = pos_rules.default_list(nlp)
         self.strings = nlp.vocab.strings
-        self.pfx = pfx
+        self.pfx = "adp"
         for i in self.pos_priorities.keys():
             self.lookups.add_table(i, {})
-        for pos in exc.keys():
+        for pos in fr_exc.exc.keys():
             t = self.lookups.get_table(pos)
-            for word, lemma in exc[pos].items():
+            for word, lemma in fr_exc.exc[pos].items():
                 t.set(self.strings[word], lemma)
 
     def find_lemma(self, word, norm, upos) -> str:
@@ -152,7 +139,6 @@ class Lemmatizer:
             attrs = lex_entry.split()
             po_tags = set()
             stem = None
-            # FIXME: this functions only keeps one word for compound words like "antisocial", which MUST NOT be lemmatized as "anti", as it is now.
             for a in attrs:
                 if a.startswith(b"po:"):
                     po_tags.add(a[3:])
@@ -209,18 +195,6 @@ class Lemmatizer:
         return doc
 
 
-@spacy.Language.factory(
-    "viceverser_lemmatizer",
-    default_config={
-        "name": "viceverser_lemmatizer",
-        "dic": None,
-        "aff": None,
-    },
-)
-def create_viceverser_lemmatizer(
-    nlp,
-    name,
-    dic: Optional[Union[str, Callable]] = None,
-    aff: Optional[Union[str, Callable]] = None,
-) -> Lemmatizer:
-    return Lemmatizer(nlp, dic, aff)
+@spacy.Language.factory("viceverser_lemmatizer")
+def create_viceverser_lemmatizer(nlp, name) -> Lemmatizer:
+    return Lemmatizer(nlp)

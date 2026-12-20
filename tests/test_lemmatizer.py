@@ -37,8 +37,8 @@ def test_packaged_data_exists():
     assert os.path.exists(packaged_data_path("fr_ud.aff"))
 
 
-def test_default_dic_aff(nlp):
-    # sans arguments, le lemmatizer utilise les données fournies
+def test_packaged_data(nlp):
+    # le lemmatizer utilise toujours les données fournies
     # avec le package
     lem = Lemmatizer(nlp)
     doc = make_doc(nlp, "chevaux", ["NOUN"])
@@ -102,13 +102,21 @@ def test_inclusive_lemma(lemmatizer, nlp):
     assert lemmatizer.get_lemma(doc[0]) == "le·a"
 
 
+def test_antisocial(lemmatizer, nlp):
+    # "antisocial" doit être lemmatisé comme "antisocial·e"
+    # (entrée inclusive du lexique), pas comme "anti"
+    for pos in ("ADJ", "NOUN"):
+        doc = make_doc(nlp, "antisocial", [pos])
+        assert lemmatizer.get_lemma(doc[0]) == "antisocial·e"
+
+
 def test_call_sets_lemmas(lemmatizer, nlp):
     doc = make_doc(nlp, "chevaux parle", ["NOUN", "VERB"])
     lemmatizer(doc)
     assert [t.lemma_ for t in doc] == ["cheval", "parler"]
 
 
-def test_factory_default_config(nlp):
+def test_factory(nlp):
     # l'exemple du README: add_pipe sans configuration
     nlp2 = spacy.blank("fr")
     component = nlp2.add_pipe("viceverser_lemmatizer")
