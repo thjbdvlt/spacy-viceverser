@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: install hunspell headers (needed to build the hunspell package)
+        run: sudo apt-get update && sudo apt-get install -y libhunspell-dev
+      - name: install package, test and lint dependencies
+        run: pip install -e ".[test]" "ruff==0.17.7"
+      - name: lint
+        run: ruff check viceverser tests && ruff format --check viceverser tests
+      - name: test
+        run: python -m pytest
