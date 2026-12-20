@@ -1,0 +1,13 @@
+# https://pre-commit.com
+# installation: pip install -e ".[dev]" puis pre-commit install
+# fichiers python uniquement: le hook ruff-format de v0.17.7
+# traite aussi le markdown, or docstring-code-format = false
+# dans pyproject.toml indique que les blocs de code des docs
+# ne doivent pas être reformatés automatiquement.
+files: \.py$
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7  # même version que la CI
+    hooks:
+      - id: ruff-check
+      - id: ruff-format

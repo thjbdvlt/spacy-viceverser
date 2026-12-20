@@ -98,3 +98,13 @@ dependancies
 - [spacy](https://spacy.io/api)
 - [pyhunspell](https://github.com/pyhunspell/pyhunspell)
 - [informifier](https://github.com/thjbdvlt/informifier)
+
+développement
+-------------
+
+```bash
+pip install -e ".[dev]"
+pre-commit install
+```
+
+un hook pre-commit (ruff check + ruff format, même version que la CI) vérifie alors les fichiers python à chaque commit. pour committer sans le hook: `git commit --no-verify`. pour lancer les tests: `python -m pytest`.
