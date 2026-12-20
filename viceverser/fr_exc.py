@@ -167,3 +167,10 @@ for verb in verbes_speciaux:
     for form in verbes_speciaux[verb]:
         exc["verb"][form] = verb
         exc["aux"][form] = verb
+
+# mots invariables: leur lemme est le mot lui-même.
+# l'exception court-circuite la lemmatisation par composants
+# (qui donnerait "pouvoir-être" pour "peut-être").
+exc["adv"] = {
+    "peut-être": "peut-être",
+}

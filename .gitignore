@@ -3,3 +3,4 @@ build
 viceverser.egg-info
 venv
 .venv
+*.tags

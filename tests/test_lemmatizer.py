@@ -78,6 +78,13 @@ def test_rule_lemmatize_empty_word(lemmatizer):
     assert lemmatizer.rule_lemmatize("", "verb") == ""
 
 
+def test_peut_etre(lemmatizer, nlp):
+    # "peut-être" est un adverbe invariable: son lemme est
+    # lui-même, pas "pouvoir-être"
+    doc = make_doc(nlp, "peut-être", ["ADV"])
+    assert lemmatizer.get_lemma(doc[0]) == "peut-être"
+
+
 def test_compound_word(lemmatizer, nlp):
     doc = nlp("artistes-peintres")
     with doc.retokenize() as retokenizer:

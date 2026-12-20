@@ -70,7 +70,6 @@ l'avantage de cette méthode est qu'elle ne nécessite pas de connaître à l'av
 
 | mot          | lemme          |
 | --           | --             |
-| peut-être    | pouvoir-être   |
 | soi-disant   | soi-dire       |
 | gratte-ciel  | gratter-ciel   |
 | compte-rendu | compter-rendre |
