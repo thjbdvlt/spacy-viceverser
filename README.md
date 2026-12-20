@@ -78,6 +78,15 @@ l'avantage de cette méthode est qu'elle ne nécessite pas de connaître à l'av
 | c'est-à-dire | ce être-à-dire |
 | vice-versa   | vice-verser    |
 
+limites
+--------
+
+quelques comportements à connaître:
+
+- lorsqu'un mot est analysé par hunspell comme un préfixe suivi d'un radical (attribut `pa:`), le lemme renvoyé est la concaténation des deux, sans tenir compte du _part-of-speech_ du token: _prémangerions_ reçoit le lemme _prémanger_, même s'il est tagué comme nom.
+- sans _part-of-speech_ (par exemple si le composant est ajouté avant le morphologizer), les tokens sont lemmatisés avec la liste de priorité par défaut.
+- les mots composés sans trait d'union (_antisocial_, _parapluie_) sont cherchés tels quels dans le lexique: leur lemme dépend donc de son contenu (_antisocial_ donne _antisocial·e_ avec le lexique fourni).
+
 rule lemmatizer
 ---------------
 
