@@ -4,12 +4,17 @@ authors = [{name="thjbdvlt"}]
 version = "0.1.0"
 description = "french lemmatizer with hunspell for spacy"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "spacy",
     "informifier @ git+https://github.com/thjbdvlt/informifier",
     "hunspell"
 ]
+
+[project.optional-dependencies]
+test = ["pytest"]
 
 [project.urls]
 Homepage = "https://github.com/thjbdvlt/viceverser"
@@ -18,15 +23,24 @@ Homepage = "https://github.com/thjbdvlt/viceverser"
 viceverser_lemmatizer = "viceverser.lemmatizer:create_viceverser_lemmatizer"
 
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools.packages]
-find = {}
+[tool.setuptools.packages.find]
+include = ["viceverser*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.ruff]
 exclude = []
 line-length = 70
+
+[tool.ruff.lint]
+# ruff 0.17 a étendu les règles activées par défaut (407 règles
+# au lieu de E4/E7/E9/F): on épingle la sélection pour que le
+# résultat soit identique quelle que soit la version de ruff.
+select = ["E4", "E7", "E9", "F"]
 
 [tool.ruff.format]
 quote-style = "double"

@@ -1,14 +1,21 @@
+from importlib.resources import files as resource_files
+from typing import Callable, Optional, Union
+
 import hunspell
 import informifier
 import spacy.lookups
-from spacy.tokens import Doc, Token
 from spacy.parts_of_speech import NAMES as POS_NAMES
-from . import fr_exc
-from . import pos_rules
-from typing import Union, Callable
+from spacy.tokens import Doc, Token
+
+from . import fr_exc, pos_rules
 
 
-def analyze_word_with_prefix(analysis: list[bytes]):
+def packaged_data_path(filename: str) -> str:
+    """Chemin d'un fichier de données fourni avec le package."""
+    return str(resource_files("viceverser") / "data" / filename)
+
+
+def analyze_word_with_prefix(analysis: bytes):
     """Analyze a compound word like "reparler", with prefix.
     [b'pa:a st:a po:pfx pa:ambiances ( st:ambiance po:noun is:pl | st:ambiancer po:verb is:ipre is:spre is:2sg )']
     This function does nothing complicated and only manage simple cases, like "prémangerions" or "XVVII".
@@ -31,11 +38,19 @@ class Lemmatizer:
     def __init__(
         self,
         nlp,
-        dic: str,
-        aff: str,
+        dic: Optional[Union[str, Callable]] = None,
+        aff: Optional[Union[str, Callable]] = None,
         exc=fr_exc.exc,
         pfx: str = "adp",
     ):
+        if dic is None:
+            dic = packaged_data_path("fr_ud.dic")
+        if aff is None:
+            aff = packaged_data_path("fr_ud.aff")
+        if callable(dic):
+            dic = dic()
+        if callable(aff):
+            aff = aff()
         self.upos_lower = {i: POS_NAMES[i].lower() for i in POS_NAMES}
         self.lookups = spacy.lookups.Lookups()
         self.hobj = hunspell.HunSpell(dic, aff)
@@ -89,6 +104,7 @@ class Lemmatizer:
 
         # end function if empty
         if len(subwords) == 0:
+            table[norm] = word
             return word
 
         # find lemma for each subword
@@ -107,9 +123,9 @@ class Lemmatizer:
 
         # check if lemma is in the table and add it if it's not
         if compoundnorm in table:
-            lemme = table[compoundnorm]
-            table[norm] = lemme
-            return lemme
+            known_lemma = table[compoundnorm]
+            table[norm] = known_lemma
+            return known_lemma
 
         table.set(norm, lemma)
         table.set(compoundnorm, lemma)
@@ -160,7 +176,11 @@ class Lemmatizer:
         """Assigne un lemme à un token."""
         word = token.norm_
         norm = token.norm
-        upos = self.upos_lower[token.pos]
+        upos = self.upos_lower.get(token.pos, "")
+        if upos not in self.pos_priorities:
+            # token sans part-of-speech (pos == 0) ou tag inconnu:
+            # on utilise la liste de priorité par défaut ("x").
+            upos = "x"
         if "-" in word:
             return self.find_lemma_compound(word, norm, upos)
         else:
@@ -168,9 +188,14 @@ class Lemmatizer:
 
     def rule_lemmatize(self, word: str, upos: str) -> str:
         """Lemmatize a word using rules, according to pos."""
+        if not word:
+            return word
         if upos in ("verb", "aux") and not word.endswith("er"):
-            lemma, like = informifier.informifier(word)
-            self.hobj.add_with_affix(lemma, like)
+            # informifier peut échouer sur des formes inconnues
+            try:
+                lemma, _ = informifier.informifier(word)
+            except Exception:  # noqa: BLE001
+                lemma = word
         elif upos in ("noun", "adj") and word[-1] in ("x", "s"):
             lemma = word[:-1]
         else:
@@ -186,16 +211,16 @@ class Lemmatizer:
 
 @spacy.Language.factory(
     "viceverser_lemmatizer",
-    default_config={"name": "viceverser_lemmatizer"},
+    default_config={
+        "name": "viceverser_lemmatizer",
+        "dic": None,
+        "aff": None,
+    },
 )
 def create_viceverser_lemmatizer(
     nlp,
     name,
-    dic: Union[str, Callable],
-    aff: Union[str, Callable],
+    dic: Optional[Union[str, Callable]] = None,
+    aff: Optional[Union[str, Callable]] = None,
 ) -> Lemmatizer:
-    if callable(dic):
-        dic = dic()
-    if callable(aff):
-        aff = aff()
     return Lemmatizer(nlp, dic, aff)

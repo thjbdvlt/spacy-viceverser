@@ -2,4 +2,4 @@ __pycache__
 build
 viceverser.egg-info
 venv
-test*
+.venv
