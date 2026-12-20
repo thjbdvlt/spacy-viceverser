@@ -85,6 +85,21 @@ def test_peut_etre(lemmatizer, nlp):
     assert lemmatizer.get_lemma(doc[0]) == "peut-être"
 
 
+def test_rendez_vous(lemmatizer, nlp):
+    # "rendez-vous" est un nom composé invariable: son lemme est
+    # lui-même, pas "rendez-vous-vous" (lemmatisation par composants)
+    doc = make_doc(nlp, "rendez-vous", ["NOUN"])
+    assert lemmatizer.get_lemma(doc[0]) == "rendez-vous"
+
+
+def test_tou_tes(lemmatizer, nlp):
+    # "tou·tes" (forme inclusive plurielle de "tout") a pour
+    # lemme "tous·te", comme les autres formes du paradigme
+    for pos in ("ADJ", "DET", "PRON"):
+        doc = make_doc(nlp, "tou·tes", [pos])
+        assert lemmatizer.get_lemma(doc[0]) == "tous·te"
+
+
 def test_compound_word(lemmatizer, nlp):
     doc = nlp("artistes-peintres")
     with doc.retokenize() as retokenizer:
@@ -107,6 +122,22 @@ def test_inclusive_lemma(lemmatizer, nlp):
     # c'est le contenu du lexique, pas un bug
     doc = make_doc(nlp, "les", ["DET"])
     assert lemmatizer.get_lemma(doc[0]) == "le·a"
+
+
+def test_inclusive_possessive_lemmas(lemmatizer, nlp):
+    # "ma" et "ta" ont pour lemmes les formes inclusives
+    # "mon·a" et "ton·a" (contenu du lexique)
+    doc = make_doc(nlp, "ma ta", ["DET", "DET"])
+    assert lemmatizer.get_lemma(doc[0]) == "mon·a"
+    assert lemmatizer.get_lemma(doc[1]) == "ton·a"
+
+
+def test_inclusive_possessive_headwords(lemmatizer, nlp):
+    # les formes inclusives elles-mêmes sont des entrées du lexique:
+    # leur lemme est elles-mêmes
+    doc = make_doc(nlp, "mon·a ton·a", ["DET", "DET"])
+    assert lemmatizer.get_lemma(doc[0]) == "mon·a"
+    assert lemmatizer.get_lemma(doc[1]) == "ton·a"
 
 
 def test_antisocial(lemmatizer, nlp):

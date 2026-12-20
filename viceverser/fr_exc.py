@@ -174,3 +174,11 @@ for verb in verbes_speciaux:
 exc["adv"] = {
     "peut-être": "peut-être",
 }
+
+# nom composé invariable: son lemme est lui-même.
+# l'exception court-circuite la lemmatisation par composants
+# (qui donnerait "rendez-vous-vous" pour "rendez-vous",
+# car "rendez" a pour lemme "rendez-vous" dans le lexique).
+exc["noun"] = {
+    "rendez-vous": "rendez-vous",
+}

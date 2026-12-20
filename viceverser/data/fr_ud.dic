@@ -1,4 +1,4 @@
-74686
+74688
 -/&-&& #
 _/&&  
 0/00  po:num
@@ -2492,7 +2492,7 @@ amassette/Es&&  po:noun is:fem
 amasseur·euse/,,rs&&  po:noun
 amateurat/Es&&  po:noun
 amateur/Ee&&  po:adj st:amateur·rice
-amateur/Es&&  po:adj is:epi
+amateur/Es&&  po:adj is:epi st:amateur·rice
 amateurisme/Es&&  po:noun is:mas
 amateur·rice/,,ri&&  po:noun
 amateur·rice/,,rire&&  po:adj
@@ -12122,9 +12122,9 @@ celle-là  po:pron is:dem is:fem is:sg
 celle-la/PP  po:pron is:fem
 celle-là/PP  po:pron is:fem
 cellérier·ère/,,rr&&  po:noun po:adj
-celles-ci  po:pron is:dem is:fem is:pl
+celles-ci  po:pron is:dem is:fem is:pl st:celle-ci
 celles-ci/PP  po:pron is:fem is:pl st:celle-ci
-celles-là  po:pron is:dem is:fem is:pl
+celles-là  po:pron is:dem is:fem is:pl st:celle-là
 celles-la/PP  po:pron is:fem is:pl st:celle-là
 celles-là/PP  po:pron is:fem is:pl st:celle-là
 celleux-ci/PP  po:pron is:fem is:incl st:cellui-ci
@@ -13015,7 +13015,7 @@ chef·fe/,,ll&&  po:noun
 chefferie/Es&&  po:noun is:fem
 cheffesse/Es&&  po:noun is:fem
 chef-lieu  po:noun is:mas is:sg
-chefs-d'oeuvre  po:noun is:mas is:pl st:chef-d’oeuvre
+chefs-d'oeuvre  po:noun is:mas is:pl st:chef-d'oeuvre
 chefs-lieux  po:noun is:mas is:pl
 cheftaine/Es&&  po:noun is:fem
 cheik/Es&&  po:noun is:mas
@@ -13120,7 +13120,7 @@ chevaleresse/Es&&  po:noun is:fem
 chevalerie/Es&&  po:noun is:fem
 chevalet/Es&&  po:noun is:mas
 chevalier·ère/,,rr&&  po:noun po:adj
-chevalin·e/,,Ee&&  po:adj po
+chevalin·e/,,Ee&&  po:adj po:noun
 chevaline/,,Ee&&  po:adj po:noun
 chevalité/Es&&  po:noun
 cheval/lx&&  po:noun is:mas
@@ -15995,7 +15995,7 @@ consulaire/Es&&  po:adj is:epi
 consulairement/&&  po:adv
 consulat/Es&&  po:noun is:mas
 consul·e/,,Ee&&  po:noun
-consulesse/Es&&  st:consul po:noun is:fem
+consulesse/Es&&  st:consul·e po:noun is:fem
 consultable/Es&&  po:adj is:epi
 consultance/Es&&  po:noun is:fem
 consultant·e/,,Ee&&  po:noun po:adj
@@ -30327,9 +30327,7 @@ franca/&&  po:adj is:inv is:epi
 franc-bord  po:noun is:mas is:sg
 franc-bourgeois  po:noun is:mas is:sg
 franc/Es&&  po:noun po:adj is:mas
-franc/Es&&  st:blanc·he is:mas
 franche/Es&&  po:adj is:fem
-franche/Es&&  st:blanc·he po:adj is:fem
 franchement/&&  po:adv
 franchir/f0p+&&  po:verb
 franchisage/Es&&  po:noun is:mas
@@ -36027,7 +36025,7 @@ iduronique/Es&&  po:adj is:epi
 idylle/Es&&  po:noun is:fem
 idyllique/Es&&  po:adj is:epi
 iele/,,llSiPP&&  po:pron is:3sg is:epi st:iel·le
-iele/PP  po:pron
+iele/PP  po:pron st:iel·le
 iel·le/,,llSiPP&&  po:pron is:3sg is:epi
 ielles/PP&&  po:pron
 iels/PP&&  po:pron
@@ -40805,7 +40803,7 @@ lecture/Es&&  po:noun is:fem
 lécythe/Es&&  po:noun is:mas
 ledit/&&  po:det is:sg is:mas
 le/El&&  po:det is:sg is:mas is:eli st:le·a
-le/ElPP&&  po:pron po:adp is:sg is:mas is:eli st·le·a
+le/ElPP&&  po:pron po:adp is:sg is:mas is:eli st:le·a
 lé/Es&&  po:noun is:mas
 légal·e/,,al&&  po:adj
 légalement/&&  po:adv
@@ -40973,7 +40971,7 @@ lésionnaire/Es&&  po:adj is:epi
 lésionnel·le/,,ll&&  po:adj
 lésotho/&p  po:pfx
 lès/&&  po:adp
-les/PP&&  po:pron po:adp is:3pl is:epi
+les/PP&&  po:pron po:adp is:3pl is:epi st:le·a
 lesquelles/&&  po:pron is:pl is:fem
 lesquels/&&  po:pron is:pl is:mas
 lesquerellique/Es&&  po:adj is:epi
@@ -43182,7 +43180,7 @@ maoïsme/Es&&  po:noun is:mas
 maoïste/Es&&  po:noun po:adj is:epi
 maori·e/,,Ee&&  po:noun po:adj
 maous·se/,,ll&&  po:adj
-ma/&&  po:det is:sg is:fem is:poss is:1sg
+ma/&&  po:det is:sg is:fem is:poss is:1sg st:mon·a
 mappage/Es&&  po:noun is:mas
 mappemonde/Es&&  po:noun is:fem
 mapper/a0p+&&  po:verb
@@ -45726,7 +45724,7 @@ mollard/Es&&  po:noun is:mas
 mollasse/Es&&  po:noun is:fem
 mollasserie/Es&&  po:noun is:fem
 mollasson·ne/,,ll&&  po:noun po:adj
-molle/Es&&  po:noun is:fem
+molle/Es&&  po:noun is:fem st:mou·olle
 molle/Es&&  po:noun is:mas po:adj st:mou·olle
 mollement/&&  po:adv
 molles/Es&&  po:noun is:mas po:adj st:mou·olle
@@ -46044,6 +46042,7 @@ monoxyle/Es&&  po:adj is:epi
 monozygote/Es&&  po:noun po:adj is:epi
 mon/&&  po:det is:sg is:epi is:1sg is:poss
 mon/&p  po:pfx
+mon·a/&&  po:det is:incl is:1sg is:poss st:mon·a
 monseigneur/&&  po:noun is:sg is:mas
 monseigneur/&&  po:pron is:sg is:mas
 monsieur/&&  po:pron po:noun is:sg is:mas
@@ -46379,6 +46378,7 @@ moudjahid/&&  po:noun is:sg is:mas
 moudre/xP&&  po:verb
 moue/Es&&  po:noun is:fem
 mou/Es&&  po:noun is:mas po:adj st:mou·olle
+mou·olle/&&  po:noun po:adj is:incl st:mou·olle
 mouette/Es&&  po:noun is:fem
 mouetter/a0p.&&  po:verb
 moufeter/&&  po:verb
@@ -62346,6 +62346,7 @@ rouvraie/Es&&  po:noun is:fem
 rouvre/Es&&  po:noun is:mas
 rouvrir/iC&&  po:verb
 roux/&&  po:noun po:adj st:roux·sse
+roux·sse/&&  po:noun po:adj is:incl st:roux·sse
 rowing/Es&&  po:noun is:mas
 royal·e/,,al&&  po:noun po:adj
 royalement/&&  po:adv
@@ -65703,7 +65704,7 @@ soutrage/Es&&  po:noun is:mas
 souvenance/Es&&  po:noun is:fem
 souvenir/Es&&  po:noun is:mas
 souvenir/i0q+&&  po:verb
-souventefois/&&  st:vx po:adv
+souventefois/&&  po:adv
 souvent/&&  po:adv
 souverain·e/,,Ee&&  po:noun po:adj
 souverainement/&&  po:adv
@@ -68331,7 +68332,7 @@ tapissage/Es&&  po:noun is:mas
 tapisser/a0p+&&  po:verb
 tapisserie/Es&&  po:noun is:fem
 tapissier·ère/,,rr&&  po:noun po:adj
-ta/&&  po:det is:sg is:fem is:poss is:2sg
+ta/&&  po:det is:sg is:fem is:poss is:2sg st:ton·a
 tapon/Es&&  po:noun is:mas
 taponnage/Es&&  po:noun is:mas
 taponner/a0p+&&  po:verb
@@ -70060,6 +70061,7 @@ tonomètre/Es&&  po:noun is:mas
 tonométrie/Es&&  po:noun is:fem
 tonoplaste/Es&&  po:noun is:mas
 ton/&&  po:det is:sg is:epi is:2sg is:poss
+ton·a/&&  po:det is:incl is:2sg is:poss st:ton·a
 tonsillite/Es&&  po:noun is:fem
 tonsure/Es&&  po:noun is:fem
 tonsuré/Es&&  po:noun is:mas
@@ -70351,6 +70353,7 @@ touselle/Es&&  po:noun is:fem
 tous/&&  is:pl is:mas po:adj st:tous·te
 tous/&&  po:det is:pl is:mas po:pron st:tous·te
 tous/&&  po:det is:pl is:mas st:tous·te
+tous·te/&&  po:adj po:adv po:det po:noun po:pron is:incl st:tous·te
 toussailler/a0p.&&  po:verb
 tousser/a0p.&&  po:verb
 tousserie/Es&&  po:noun is:fem
@@ -70358,11 +70361,10 @@ tousseur·euse/,,rs&&  po:noun po:adj
 toussotement/Es&&  po:noun is:mas
 toussoter/a0p.&&  po:verb
 toussoteux·euse/,,xz&&  po:adj
-touste/Es&&  st:touste po:pron
 tout-à-l'égout  po:noun is:mas is:inv
 toute-bonne  po:noun is:fem is:sg
 toute-épice  po:noun is:fem is:sg
-toute/Es&&  po:adv po:adj po:pron po:det is:sg is:fem st:touste
+toute/Es&&  po:adv po:adj po:pron po:det is:sg is:fem st:tous·te
 toutefois/&&  po:adv
 toute-puissance  po:noun is:fem is:sg
 toute-puissante  po:noun po:adj is:fem is:sg
@@ -70370,25 +70372,25 @@ toutes-boites  po:noun is:mas is:inv
 toutes-boîtes  po:noun is:mas is:inv
 toutes-bonnes  po:noun is:fem is:pl
 toutes-épices  po:noun is:fem is:pl
-toutes/&&  po:adj is:pl is:fem st:touste
+toutes/&&  po:adj is:pl is:fem st:tous·te
 toutes/&&  po:adv st:tous·te
-toutes/&&  po:det is:pl is:fem st:touste
-tout/Es&&  po:noun is:mas st:touste
-toutes/&&  po:pron is:pl is:fem st:touste
+toutes/&&  po:det is:pl is:fem st:tous·te
+tout/Es&&  po:noun is:mas st:tous·te
+toutes/&&  po:pron is:pl is:fem st:tous·te
 toutes-puissantes  po:noun po:adj is:fem is:pl
-tou·tes/&&  st:touste
+tou·tes/&&  po:adj po:det po:pron st:tous·te
 toutime/&&  po:noun is:sg is:mas
 toutim/&&  po:noun is:sg is:mas
 toutou/Es&&  po:noun is:mas
 tout/&&  po:adj st:tous·te
 tout/&&  po:adv st:tous·te
-tout/&&  po:det is:sg is:mas st:touste
-tout/&&  po:pron is:sg is:mas st:touste
+tout/&&  po:det is:sg is:mas st:tous·te
+tout/&&  po:pron is:sg is:mas st:tous·te
 tout-terrain  po:noun po:adj is:epi is:inv
 tout-venant  po:noun is:mas is:sg
 touvain·e/,,Ee&&  po:noun po:adj
 toux/&&  po:noun is:inv is:fem
-touxte/Es&&  st:touste po:pron st:touste
+touxte/Es&&  st:tous·te po:pron
 township/Es&&  po:noun is:epi
 toxémie/Es&&  po:noun is:fem
 toxémique/Es&&  po:adj is:epi
